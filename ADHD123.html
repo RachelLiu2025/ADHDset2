@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成人ADHD在线测试 | 专业自评工具</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a917a;
+            --primary-light: #6bb398;
+            --secondary: #ff9a76;
+            --accent: #a5d6a7;
+            --light: #f8f9fa;
+            --dark: #2e4a3e;
+            --gray: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --border-radius: 12px;
+            --box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans SC', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%234a917a' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .navigation {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.4rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(74, 145, 122, 0.1);
+        }
+
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 2.5rem 0;
+        }
+
+        .test-section {
+            flex: 2;
+            min-width: 300px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(74, 145, 122, 0.2);
+        }
+
+        .test-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 120px;
+            height: 120px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23a5d6a7' d='M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12C4,14.09 4.8,16 6.11,17.41L9.88,9.88L17.41,6.11C16,4.8 14.09,4 12,4M12,20A8,8 0 0,0 20,12C20,9.91 19.2,8 17.89,6.59L14.12,14.12L6.59,17.89C8,19.2 9.91,20 12,20M12,12L11.23,11.23L9.7,14.3L12,12M12,12L14.3,9.7L11.23,11.23L12,12Z'/%3E%3C/svg%3E") no-repeat;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+
+        .info-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.8rem;
+            margin-bottom: 1.8rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(74, 145, 122, 0.1);
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .info-card::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .info-card h3 i {
+            font-size: 1.4rem;
+            background: rgba(74, 145, 122, 0.1);
+            padding: 0.5rem;
+            border-radius: 50%;
+        }
+
+        .question {
+            margin-bottom: 2rem;
+            padding-bottom: 1.8rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .question:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            margin-bottom: 1.2rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .option {
+            flex: 1;
+            min-width: 130px;
+            padding: 1rem 1.2rem;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .option.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 8px rgba(74, 145, 122, 0.3);
+        }
+
+        .progress-container {
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.8rem;
+            font-size: 0.95rem;
+            color: var(--gray);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2.5rem;
+        }
+
+        .btn {
+            padding: 1rem 1.8rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 8px rgba(74, 145, 122, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(74, 145, 122, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: #dee2e6;
+            transform: translateY(-2px);
+        }
+
+        .result-section {
+            display: none;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2.5rem;
+            margin-top: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(74, 145, 122, 0.2);
+        }
+
+        .result-section::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 150px;
+            height: 150px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23a5d6a7' d='M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z'/%3E%3C/svg%3E") no-repeat;
+            opacity: 0.1;
+            transform: rotate(-10deg);
+        }
+
+        .result-title {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .score-display {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 1.8rem 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .result-description {
+            margin-bottom: 1.8rem;
+            text-align: left;
+            line-height: 1.7;
+        }
+
+        .recommendations {
+            text-align: left;
+            background: #f8f9fa;
+            padding: 1.8rem;
+            border-radius: var(--border-radius);
+            margin-top: 1.8rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .recommendations h3 {
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .recommendations ul {
+            padding-left: 1.5rem;
+        }
+
+        .recommendations li {
+            margin-bottom: 0.8rem;
+            line-height: 1.5;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .disclaimer {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+
+        .test-selection {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .test-type {
+            flex: 1;
+            padding: 2rem 1.5rem;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .test-type:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-5px);
+        }
+
+        .test-type.selected {
+            border-color: var(--primary);
+            background: #f0f9f5;
+            box-shadow: 0 6px 15px rgba(74, 145, 122, 0.2);
+        }
+
+        .test-type h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+
+        .test-type p {
+            color: var(--gray);
+        }
+
+        .adhd-info {
+            padding: 3.5rem 0;
+            background: white;
+            position: relative;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.2rem;
+            margin-top: 2.2rem;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            border: 1px solid rgba(74, 145, 122, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        .info-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .info-item h3 {
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: var(--primary);
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+
+        .news-section {
+            padding: 3.5rem 0;
+            background: #f8f9fa;
+            position: relative;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.2rem;
+            margin-top: 2.2rem;
+        }
+
+        .news-item {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(74, 145, 122, 0.1);
+        }
+
+        .news-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+        }
+
+        .news-content {
+            padding: 2rem;
+        }
+
+        .news-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .news-item p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .news-link {
+            display: inline-block;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .news-link:hover {
+            color: var(--primary-light);
+            gap: 0.8rem;
+        }
+
+        .home-btn {
+            margin-right: 1rem;
+        }
+
+        .community-section {
+            padding: 3.5rem 0;
+            background: white;
+        }
+
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.2rem;
+            margin-top: 2.2rem;
+        }
+
+        .community-item {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            border: 1px solid rgba(74, 145, 122, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .community-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        .community-item h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .community-item p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .community-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .community-link:hover {
+            color: var(--primary-light);
+            gap: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .options {
+                flex-direction: column;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .test-selection {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* 装饰元素 */
+        .floral-divider {
+            height: 60px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M1200 120L0 16.48 0 0 1200 0 1200 120z' fill='%234a917a' fill-opacity='0.1'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            margin: 2rem 0;
+        }
+
+        .leaf-decoration {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .leaf-1 {
+            top: 10%;
+            left: 5%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%234a917a' d='M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z'/%3E%3C/svg%3E") no-repeat;
+        }
+
+        .leaf-2 {
+            bottom: 10%;
+            right: 5%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%234a917a' d='M12,3C16.97,3 21,7.03 21,12C21,16.97 16.97,21 12,21C7.03,21 3,16.97 3,12C3,7.03 7.03,3 12,3M12,19C15.86,19 19,15.86 19,12C19,8.14 15.86,5 12,5C8.14,5 5,8.14 5,12C5,15.86 8.14,19 12,19M12,16.5C13.66,16.5 15,15.16 15,13.5C15,11.84 13.66,10.5 12,10.5C10.34,10.5 9,11.84 9,13.5C9,15.16 10.34,16.5 12,16.5Z'/%3E%3C/svg%3E") no-repeat;
+        }
+    </style>
+</head>
+<body>
+    <div class="leaf-decoration leaf-1"></div>
+    <div class="leaf-decoration leaf-2"></div>
+    
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-leaf"></i> 成人ADHD专业在线测试</h1>
+            <p>基于国际标准评估工具的专业自我评估，帮助您了解成人ADHD的可能性</p>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <div class="container nav-container">
+            <div class="logo"><i class="fas fa-seedling"></i> ADHD专业评估中心</div>
+            <div class="nav-links">
+                <a href="#home">首页</a>
+                <a href="#test">专业测试</a>
+                <a href="#info">ADHD知识</a>
+                <a href="#community">社群支持</a>
+                <a href="#news">最新资讯</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="main-content">
+            <section class="test-section" id="test-section">
+                <div class="test-selection" id="test-selection">
+                    <div class="test-type selected" data-test="adult">
+                        <h3><i class="fas fa-user"></i> 成人ADHD自测</h3>
+                        <p>18题专业评估，适合成人自我评估</p>
+                    </div>
+                    <div class="test-type" data-test="vanderbilt">
+                        <h3><i class="fas fa-child"></i> Vanderbilt专注力评估</h3>
+                        <p>家长评定版本，适合评估儿童及青少年</p>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress" id="progress-bar"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>进度: <span id="progress-text">0</span>%</span>
+                        <span>问题 <span id="current-question">1</span>/<span id="total-questions">18</span></span>
+                    </div>
+                </div>
+
+                <div id="questions-container">
+                    <!-- 问题将通过JavaScript动态生成 -->
+                </div>
+
+                <div class="buttons">
+                    <button class="btn btn-secondary" id="prev-btn" disabled><i class="fas fa-arrow-left"></i> 上一题</button>
+                    <button class="btn btn-primary" id="next-btn">下一题 <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+
+            <section class="result-section" id="result-section">
+                <h2 class="result-title">测试结果</h2>
+                <div class="score-display" id="score-display">0</div>
+                <div class="result-description" id="result-description">
+                    <!-- 结果描述将通过JavaScript动态生成 -->
+                </div>
+                <div class="recommendations">
+                    <h3><i class="fas fa-lightbulb"></i> 建议与下一步</h3>
+                    <ul>
+                        <li>此测试仅为初步筛查工具，不能替代专业诊断</li>
+                        <li>如果结果显示有ADHD的可能性，建议咨询精神科医生或心理医生</li>
+                        <li>了解ADHD的症状和管理策略可以帮助改善生活质量</li>
+                        <li>考虑加入ADHD支持小组或社区获取更多资源</li>
+                    </ul>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-secondary home-btn" id="home-btn"><i class="fas fa-home"></i> 返回首页</button>
+                    <button class="btn btn-primary" id="restart-btn"><i class="fas fa-redo"></i> 重新测试</button>
+                </div>
+            </section>
+
+            <section class="info-section">
+                <div class="info-card">
+                    <h3><i class="fas fa-info-circle"></i> 关于成人ADHD</h3>
+                    <p>成人注意缺陷多动障碍(ADHD)是一种神经发育障碍，主要表现为注意力不集中、多动和冲动行为。与儿童ADHD不同，成人ADHD的症状可能更加内化。</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-list"></i> 常见症状</h3>
+                    <ul>
+                        <li>难以保持注意力</li>
+                        <li>组织困难</li>
+                        <li>时间管理问题</li>
+                        <li>经常丢失物品</li>
+                        <li>难以完成任务</li>
+                        <li>坐立不安</li>
+                        <li>冲动决策</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-lightbulb"></i> 测试说明</h3>
+                    <p>本测试包含两套专业评估工具：成人ADHD自测和Vanderbilt专注力评估。请根据您或您孩子的情况选择合适的测试。</p>
+                    <p>测试结果仅供参考，不能作为诊断依据。如需确诊，请咨询专业医生。</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="floral-divider"></div>
+
+    <section class="adhd-info" id="info">
+        <div class="container">
+            <h2 class="section-title">ADHD专业知识</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3><i class="fas fa-brain"></i> ADHD类型</h3>
+                    <p>ADHD主要分为三种类型：注意力不集中型(ADHD-I)、多动冲动型(ADHD-H)和混合型(ADHD-C)。每种类型有不同的症状表现和诊断标准。</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-dna"></i> 病因与风险因素</h3>
+                    <p>ADHD具有强烈的遗传倾向，其他风险因素包括早产、低出生体重、孕期接触有毒物质等。大脑结构和功能的差异也是重要原因。</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-chart-line"></i> 成人ADHD的影响</h3>
+                    <p>成人ADHD可能影响工作表现、人际关系、财务管理等多个方面。许多患者还伴有焦虑、抑郁等其他心理健康问题。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="floral-divider"></div>
+
+    <section class="community-section" id="community">
+        <div class="container">
+            <h2 class="section-title">ADHD社群与支持</h2>
+            <div class="community-grid">
+                <div class="community-item">
+                    <h3><i class="fas fa-users"></i> 家长互助社群</h3>
+                    <p>专为0-12岁ADHD儿童家长打造的互动交流群，提供带养、治疗、融合、社交等方面的经验分享和专业支持:cite[4]。</p>
+                    <a href="#" class="community-link">了解更多 <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="community-item">
+                    <h3><i class="fas fa-hand-holding-heart"></i> CARE學院線上討論平台</h3>
+                    <p>香港的ADHD照顾者网上讨论平台，由专业职业治疗师带领，提供实用策略帮助孩子提升学习与社交能力:cite[10]。</p>
+                    <a href="#" class="community-link">了解更多 <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="community-item">
+                    <h3><i class="fas fa-graduation-cap"></i> 学生同伴网络</h3>
+                    <p>ADHD Peer Network为有或怀疑自己有ADHD的学生提供同伴支持网络，分享学习技巧和资源:cite[6]。</p>
+                    <a href="#" class="community-link">了解更多 <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="community-item">
+                    <h3><i class="fas fa-mobile-alt"></i> Hiki社交应用</h3>
+                    <p>专为ASD、ADHD和其他神经多样性人群设计的免费交友平台，可结识志同道合的朋友，建立支持性社区:cite[2]。</p>
+                    <a href="#" class="community-link">了解更多 <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="floral-divider"></div>
+
+    <section class="news-section" id="news">
+        <div class="container">
+            <h2 class="section-title">ADHD最新资讯</h2>
+            <div class="news-grid">
+                <div class="news-item">
+                    <div class="news-content">
+                        <h3>首届全国ADHD艺术展在京开幕</h3>
+                        <p>“异彩绽放——首届全国ADHD艺术展”于人美美术馆正式开幕，汇聚251位来自全国20个省市及海外的创作者作品，呼吁神经多样性包容:cite[1]。</p>
+                        <a href="#" class="news-link">阅读更多 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="news-content">
+                        <h3>ADHD与睡眠障碍的新发现</h3>
+                        <p>最新研究表明，ADHD患者中睡眠障碍的发生率远高于普通人群，这可能与大脑中的多巴胺系统有关:cite[5]。</p>
+                        <a href="#" class="news-link">阅读更多 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="news-content">
+                        <h3>ADHD临床研究新进展</h3>
+                        <p>多项ADHD临床试验正在进行，包括外部三叉神经刺激(eTNS)、经颅光生物调节等新型治疗方法的研究:cite[7]。</p>
+                        <a href="#" class="news-link">阅读更多 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <div class="news-content">
+                        <h3>ADHD儿童感觉-运动整合缺陷研究</h3>
+                        <p>北京师范大学宋艳团队揭示ADHD儿童感觉-运动整合缺陷的神经标记，为临床干预提供新思路:cite[9]。</p>
+                        <a href="#" class="news-link">阅读更多 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="disclaimer">免责声明：本测试仅作为自我评估工具，不能替代专业医疗诊断。如有疑问，请咨询专业医疗人员。</p>
+            <p>© 2023 心理健康平台 - 成人ADHD在线测试</p>
+        </div>
+    </footer>
+
+    <script>
+        // 测试数据 - 根据参考网站内容构建
+        const tests = {
+            adult: {
+                name: "成人ADHD自测",
+                partA: {
+                    title: "A部分 - 注意力不集中症状",
+                    questions: [
+                        "在工作或活动中，是否经常无法密切注意细节或犯粗心的错误？",
+                        "在任务或游戏活动中，是否经常难以维持注意力？",
+                        "当别人直接对你说话时，是否经常似乎没在听？",
+                        "是否经常不遵循指示以致无法完成作业、家务或工作职责？",
+                        "是否经常难以组织任务和活动？",
+                        "是否经常回避、不喜欢或不愿从事需要持久脑力劳动的任务？",
+                        "是否经常丢失任务或活动所需的东西？",
+                        "是否经常容易受外界刺激干扰而分心？",
+                        "是否在日常活动中经常健忘？"
+                    ]
+                },
+                partB: {
+                    title: "B部分 - 多动和冲动症状",
+                    questions: [
+                        "是否经常手或脚不停地轻敲或扭动，或在座位上扭动？",
+                        "是否经常在应该坐着的场合离开座位？",
+                        "是否经常在不适当的场合过度地奔跑或攀爬？",
+                        "是否经常难以安静地玩耍或从事休闲活动？",
+                        "是否经常处于\"忙碌\"状态，好像\"被马达驱动\"？",
+                        "是否经常说话过多？",
+                        "是否经常在问题还没问完时就抢答？",
+                        "是否经常难以等待轮到自己？",
+                        "是否经常打断或侵扰他人？"
+                    ]
+                },
+                options: [
+                    "从不",
+                    "很少",
+                    "有时",
+                    "经常",
+                    "总是"
+                ],
+                scoring: {
+                    // 根据参考网站的诊断标准
+                    ADHD_I: {
+                        name: "注意力不集中型(ADHD-I)",
+                        criteria: "A部分有6个或以上症状评为'经常'或'总是'，且B部分症状不足6个评为'经常'或'总是'"
+                    },
+                    ADHD_H: {
+                        name: "多动冲动型(ADHD-H)",
+                        criteria: "B部分有6个或以上症状评为'经常'或'总是'，且A部分症状不足6个评为'经常'或'总是'"
+                    },
+                    ADHD_C: {
+                        name: "混合型(ADHD-C)",
+                        criteria: "A部分和B部分均有6个或以上症状评为'经常'或'总是'"
+                    }
+                }
+            },
+            vanderbilt: {
+                name: "Vanderbilt专注力评估",
+                partA: {
+                    title: "专注力失调症状",
+                    questions: [
+                        "不能密切关注细节或在学校功课、工作或其他活动中犯粗心大意的错误",
+                        "在工作或游戏中难以保持注意力",
+                        "当直接对他/她说话时，似乎没有在听",
+                        "不能遵循指令且不能完成学校功课、家务或工作场所的职责",
+                        "难以组织任务和活动",
+                        "回避、不喜欢或不愿从事需要持久脑力劳动的任务",
+                        "丢失任务或活动所需的东西",
+                        "容易受外界刺激干扰",
+                        "在日常活动中健忘"
+                    ]
+                },
+                partB: {
+                    title: "过度活跃或冲动症状",
+                    questions: [
+                        "手或脚不停地轻敲或扭动，或在座位上扭动",
+                        "在教室或其他需要坐着的场合离开座位",
+                        "在不适当的场合过度地奔跑或攀爬",
+                        "难以安静地玩耍或从事休闲活动",
+                        "处于\"忙碌\"状态，或像\"被马达驱动\"一样行动",
+                        "说话过多",
+                        "在问题还没问完时就抢答",
+                        "难以等待轮到自己",
+                        "打断或侵扰他人"
+                    ]
+                },
+                options: [
+                    "从不",
+                    "偶尔",
+                    "经常",
+                    "总是"
+                ],
+                scoring: {
+                    inattention: {
+                        name: "专注力失调",
+                        criteria: "A部分有6个或以上症状评为'经常'或'总是'"
+                    },
+                    hyperactivity: {
+                        name: "过度活跃或冲动",
+                        criteria: "B部分有6个或以上症状评为'经常'或'总是'"
+                    },
+                    combined: {
+                        name: "混合型",
+                        criteria: "A部分和B部分均有6个或以上症状评为'经常'或'总是'"
+                    }
+                }
+            }
+        };
+
+        // 当前测试类型
+        let currentTest = 'adult';
+        // 当前问题索引
+        let currentQuestionIndex = 0;
+        // 用户答案数组
+        let userAnswers = [];
+        // 当前部分
+        let currentPart = 'partA';
+
+        // 初始化测试
+        function initializeTest() {
+            userAnswers = {
+                partA: new Array(tests[currentTest].partA.questions.length).fill(-1),
+                partB: new Array(tests[currentTest].partB.questions.length).fill(-1)
+            };
+            currentQuestionIndex = 0;
+            currentPart = 'partA';
+            document.getElementById('total-questions').textContent = 
+                tests[currentTest].partA.questions.length + tests[currentTest].partB.questions.length;
+            displayQuestion(currentQuestionIndex, currentPart);
+            updateProgress();
+        }
+
+        // 显示问题
+        function displayQuestion(index, part) {
+            const questionsContainer = document.getElementById('questions-container');
+            questionsContainer.innerHTML = '';
+
+            // 显示部分标题
+            const partTitle = document.createElement('h3');
+            partTitle.style.color = 'var(--primary)';
+            partTitle.style.marginBottom = '1.5rem';
+            partTitle.textContent = tests[currentTest][part].title;
+            questionsContainer.appendChild(partTitle);
+
+            const questionElement = document.createElement('div');
+            questionElement.className = 'question';
+            
+            const questions = tests[currentTest][part].questions;
+            questionElement.innerHTML = `
+                <div class="question-text">${questions[index]}</div>
+                <div class="options">
+                    ${tests[currentTest].options.map((option, i) => `
+                        <div class="option ${userAnswers[part][index] === i ? 'selected' : ''}" data-value="${i}">${option}</div>
+                    `).join('')}
+                </div>
+            `;
+
+            questionsContainer.appendChild(questionElement);
+
+            // 添加选项点击事件
+            const optionElements = questionElement.querySelectorAll('.option');
+            optionElements.forEach(option => {
+                option.addEventListener('click', function() {
+                    // 移除其他选项的选中状态
+                    optionElements.forEach(opt => opt.classList.remove('selected'));
+                    // 设置当前选项为选中状态
+                    this.classList.add('selected');
+                    // 保存用户答案
+                    userAnswers[part][index] = parseInt(this.getAttribute('data-value'));
+                });
+            });
+        }
+
+        // 更新进度条
+        function updateProgress() {
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            const currentQuestionElement = document.getElementById('current-question');
+            
+            const totalQuestions = tests[currentTest].partA.questions.length + tests[currentTest].partB.questions.length;
+            let answeredQuestions = 0;
+            
+            // 计算已回答的问题
+            userAnswers.partA.forEach(answer => {
+                if (answer !== -1) answeredQuestions++;
+            });
+            userAnswers.partB.forEach(answer => {
+                if (answer !== -1) answeredQuestions++;
+            });
+            
+            // 计算当前问题序号
+            let currentQuestionNumber = 0;
+            if (currentPart === 'partA') {
+                currentQuestionNumber = currentQuestionIndex + 1;
+            } else {
+                currentQuestionNumber = tests[currentTest].partA.questions.length + currentQuestionIndex + 1;
+            }
+            
+            const progress = (answeredQuestions / totalQuestions) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = Math.round(progress);
+            currentQuestionElement.textContent = currentQuestionNumber;
+            
+            // 更新按钮状态
+            document.getElementById('prev-btn').disabled = currentQuestionIndex === 0 && currentPart === 'partA';
+            
+            // 判断是否在最后一部分的最后一题
+            const isLastPart = currentPart === 'partB';
+            const isLastQuestion = currentQuestionIndex === tests[currentTest][currentPart].questions.length - 1;
+            document.getElementById('next-btn').textContent = (isLastPart && isLastQuestion) ? '查看结果' : '下一题';
+        }
+
+        // 下一题
+        function nextQuestion() {
+            const currentPartQuestions = tests[currentTest][currentPart].questions;
+            
+            if (userAnswers[currentPart][currentQuestionIndex] === -1) {
+                alert('请选择答案后再继续');
+                return;
+            }
+            
+            // 检查是否当前部分的最后一题
+            if (currentQuestionIndex < currentPartQuestions.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion(currentQuestionIndex, currentPart);
+            } else {
+                // 如果是A部分的最后一题，切换到B部分
+                if (currentPart === 'partA') {
+                    currentPart = 'partB';
+                    currentQuestionIndex = 0;
+                    displayQuestion(currentQuestionIndex, currentPart);
+                } else {
+                    // 如果是B部分的最后一题，显示结果
+                    showResults();
+                }
+            }
+            
+            updateProgress();
+        }
+
+        // 上一题
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion(currentQuestionIndex, currentPart);
+            } else if (currentPart === 'partB') {
+                // 如果在B部分的第一题，返回A部分的最后一题
+                currentPart = 'partA';
+                currentQuestionIndex = tests[currentTest].partA.questions.length - 1;
+                displayQuestion(currentQuestionIndex, currentPart);
+            }
+            
+            updateProgress();
+        }
+
+        // 显示结果
+        function showResults() {
+            // 计算各部分得分
+            const partAScore = userAnswers.partA.filter(answer => answer >= 3).length; // "经常"或"总是"
+            const partBScore = userAnswers.partB.filter(answer => answer >= 3).length; // "经常"或"总是"
+            
+            // 显示结果区域
+            document.getElementById('test-section').style.display = 'none';
+            document.getElementById('result-section').style.display = 'block';
+            
+            // 显示分数
+            document.getElementById('score-display').textContent = `A部分: ${partAScore}/9 | B部分: ${partBScore}/9`;
+            
+            // 显示结果描述
+            const resultDescription = document.getElementById('result-description');
+            let description = '';
+            
+            if (currentTest === 'adult') {
+                // 成人ADHD诊断逻辑
+                if (partAScore >= 6 && partBScore >= 6) {
+                    description = `<p>根据评估结果，您<strong>非常可能有ADHD混合型(ADHD-C)</strong>。</p>`;
+                    description += `<p>${tests.adult.scoring.ADHD_C.criteria}</p>`;
+                } else if (partAScore >= 6) {
+                    description = `<p>根据评估结果，您<strong>很可能有ADHD注意力不集中型(ADHD-I)</strong>。</p>`;
+                    description += `<p>${tests.adult.scoring.ADHD_I.criteria}</p>`;
+                } else if (partBScore >= 6) {
+                    description = `<p>根据评估结果，您<strong>很可能有ADHD多动冲动型(ADHD-H)</strong>。</p>`;
+                    description += `<p>${tests.adult.scoring.ADHD_H.criteria}</p>`;
+                } else {
+                    description = `<p>根据评估结果，您<strong>不太可能有ADHD</strong>。</p>`;
+                    description += `<p>您表现出的症状数量未达到ADHD的诊断阈值。</p>`;
+                }
+            } else {
+                // Vanderbilt评估逻辑
+                if (partAScore >= 6 && partBScore >= 6) {
+                    description = `<p>根据评估结果，<strong>非常可能有ADHD混合型</strong>。</p>`;
+                    description += `<p>${tests.vanderbilt.scoring.combined.criteria}</p>`;
+                } else if (partAScore >= 6) {
+                    description = `<p>根据评估结果，<strong>很可能有专注力失调问题</strong>。</p>`;
+                    description += `<p>${tests.vanderbilt.scoring.inattention.criteria}</p>`;
+                } else if (partBScore >= 6) {
+                    description = `<p>根据评估结果，<strong>很可能有过度活跃或冲动问题</strong>。</p>`;
+                    description += `<p>${tests.vanderbilt.scoring.hyperactivity.criteria}</p>`;
+                } else {
+                    description = `<p>根据评估结果，<strong>不太可能有ADHD</strong>。</p>`;
+                    description += `<p>表现出的症状数量未达到ADHD的诊断阈值。</p>`;
+                }
+            }
+            
+            description += `<p>A部分(注意力不集中)得分: ${partAScore}/9</p>`;
+            description += `<p>B部分(多动冲动)得分: ${partBScore}/9</p>`;
+            
+            resultDescription.innerHTML = description;
+            
+            // 滚动到结果区域
+            document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 重新开始测试
+        function restartTest() {
+            document.getElementById('result-section').style.display = 'none';
+            document.getElementById('test-section').style.display = 'block';
+            initializeTest();
+            
+            // 滚动到测试区域
+            document.getElementById('test-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 返回首页
+        function goHome() {
+            document.getElementById('result-section').style.display = 'none';
+            document.getElementById('test-section').style.display = 'block';
+            initializeTest();
+            
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 切换测试类型
+        function switchTest(testType) {
+            currentTest = testType;
+            
+            // 更新测试选择UI
+            document.querySelectorAll('.test-type').forEach(type => {
+                type.classList.remove('selected');
+            });
+            document.querySelector(`.test-type[data-test="${testType}"]`).classList.add('selected');
+            
+            // 重新初始化测试
+            initializeTest();
+        }
+
+        // 导航到页面部分
+        function navigateToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTest();
+            
+            // 添加按钮事件
+            document.getElementById('next-btn').addEventListener('click', nextQuestion);
+            document.getElementById('prev-btn').addEventListener('click', prevQuestion);
+            document.getElementById('restart-btn').addEventListener('click', restartTest);
+            document.getElementById('home-btn').addEventListener('click', goHome);
+            
+            // 添加测试类型选择事件
+            document.querySelectorAll('.test-type').forEach(type => {
+                type.addEventListener('click', function() {
+                    switchTest(this.getAttribute('data-test'));
+                });
+            });
+            
+            // 添加导航链接事件
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    if (targetId === 'home') {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                        navigateToSection(targetId);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
